@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/opt/homebrew/bin/brew install:*)",
+      "Bash(/usr/local/bin/brew install:*)",
+      "Bash(brew install:*)",
+      "Bash(ls:*)",
+      "Bash(sips:*)",
+      "Bash(cat)",
+      "Bash(chmod +x /tmp/update_fonts.sh)",
+      "Bash(/tmp/update_fonts.sh)",
+      "Bash(chmod +x /tmp/inline_fonts.sh)",
+      "Bash(/tmp/inline_fonts.sh)",
+      "Bash(python3 /tmp/inline_fonts.py)",
+      "Bash(ls -la ~/.Trash/ | grep -i \"html\\\\|website\" | head -20)",
+      "Read(//Users/nothinghappening/.Trash//**)"
+    ]
+  }
+}

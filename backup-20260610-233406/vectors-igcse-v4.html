@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGCSE Vectors Explained — Step-by-Step Guide | The IGCSE Maths Tutor</title>
+  <meta name="description" content="Master IGCSE vectors with clear worked examples. Column vectors, position vectors, magnitude, proving collinearity — everything you need for Paper 4.">
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --paper: #f5f5f0;
+      --chalk: #ffffff;
+      --accent: #2563eb;
+      --accent-light: #eff4ff;
+      --accent-dark: #1e40af;
+      --green: #059669;
+      --green-light: #ecfdf5;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --grey-200: #e5e7eb;
+      --grey-400: #9ca3af;
+      --grey-600: #4b5563;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --max-w: 760px;
+      --radius: 10px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-nav {
+      background: var(--ink);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-nav__logo {
+      color: var(--chalk);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .site-nav__logo span { color: var(--accent); }
+    .site-nav__links { display: flex; gap: 1.5rem; }
+    .site-nav__links a {
+      color: var(--grey-400);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .site-nav__links a:hover { color: var(--chalk); }
+
+    .breadcrumb {
+      max-width: var(--max-w);
+      margin: 1.2rem auto 0;
+      padding: 0 1.5rem;
+      font-size: 0.8rem;
+      color: var(--grey-400);
+    }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem 4rem;
+    }
+
+    .hero { margin-bottom: 1.8rem; }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+    .hero__sub {
+      font-size: 1.05rem;
+      color: var(--grey-600);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+    .syllabus-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .toc {
+      background: var(--chalk);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.03);
+    }
+    .toc__title {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--grey-400);
+      margin-bottom: 0.6rem;
+    }
+    .toc ol {
+      padding-left: 1.2rem;
+      margin: 0;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    .toc li {
+      padding: 0.2rem 0;
+      font-size: 0.88rem;
+      break-inside: avoid;
+    }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    @media (max-width: 500px) { .toc ol { columns: 1; } }
+
+    .section-header {
+      margin-top: 3rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .section-header__num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .section-header__title {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: var(--chalk);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.03);
+    }
+    .card__label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+    }
+    .card p { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .card--concept { border-top: 3px solid var(--accent); }
+    .card--concept .card__label { color: var(--accent); }
+
+    .card--example { border-top: 3px solid var(--green); }
+    .card--example .card__label { color: var(--green); }
+    .card__question {
+      background: var(--paper);
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      margin: 0.8rem 0;
+      color: var(--grey-600);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .step {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card--mistake { border-top: 3px solid var(--red); }
+    .card--mistake .card__label { color: var(--red); }
+
+    .card--tip { border-top: 3px solid var(--amber); }
+    .card--tip .card__label { color: var(--amber); }
+
+    .card--exam { border-top: 3px solid var(--purple); }
+    .card--exam .card__label { color: var(--purple); }
+    .card--exam .card__question { border-left: 3px solid var(--purple); }
+    .part-divider {
+      border: none;
+      border-top: 1px solid var(--grey-200);
+      margin: 1.4rem 0 0.2rem;
+    }
+    .part-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+    .marks {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--grey-400);
+      margin-left: 0.4rem;
+    }
+
+    .card-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) { .card-pair { grid-template-columns: 1fr; } }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 1.5rem;
+    }
+    .checklist-grid label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0.3rem 0;
+    }
+    .checklist-grid input[type="checkbox"] {
+      margin-top: 0.25rem;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) { .checklist-grid { grid-template-columns: 1fr; } }
+
+    .diagram-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .cta {
+      background: var(--ink);
+      color: var(--chalk);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    .cta h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .cta p {
+      color: var(--grey-400);
+      font-size: 0.95rem;
+      max-width: 440px;
+      margin: 0 auto 1.2rem;
+    }
+    .cta__btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--chalk);
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .cta__btn:hover { background: var(--accent-dark); }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--grey-400);
+      border-top: 1px solid var(--grey-200);
+    }
+
+    mjx-container[jax="SVG"][display="true"] {
+      margin: 0.8rem 0 !important;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .site-nav__links { display: none; }
+      .card { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="/" class="site-nav__logo">the<span>IGCSE</span>mathstutor</a>
+  <div class="site-nav__links">
+    <a href="/topics">Topics</a>
+    <a href="/about">About</a>
+    <a href="/book">Book a Lesson</a>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="/">Home</a> › <a href="/topics">Topics</a> › Vectors
+</div>
+
+<main>
+
+  <div class="hero">
+    <h1>Vectors in IGCSE Maths</h1>
+    <p class="hero__sub">Column vectors, position vectors, magnitude, and the geometry proof questions that appear on every Paper 4 series. Worked examples throughout, with a full exam-style question to tie it all together.</p>
+    <span class="syllabus-tag">0580 Extended &middot; E7.1 – E7.3</span>
+  </div>
+
+  <nav class="toc">
+    <div class="toc__title">On this page</div>
+    <ol>
+      <li><a href="#notation">Column vectors &amp; notation</a></li>
+      <li><a href="#operations">Operations</a></li>
+      <li><a href="#magnitude">Magnitude</a></li>
+      <li><a href="#position">Position vectors</a></li>
+      <li><a href="#geometry">Vector geometry</a></li>
+      <li><a href="#collinear">Proving collinearity</a></li>
+      <li><a href="#exam">Exam-style question</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+    </ol>
+  </nav>
+
+
+  <!-- ══════ 01 ══════ -->
+  <div class="section-header" id="notation">
+    <span class="section-header__num">01</span>
+    <h2 class="section-header__title">Column vectors &amp; notation</h2>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Concept</div>
+    <p>A vector is a quantity with both magnitude (size) and direction. In IGCSE Maths we represent vectors as column vectors:</p>
+    \[
+      \begin{pmatrix} x \\ y \end{pmatrix}
+    \]
+    <p>The top number gives horizontal movement (positive = right, negative = left). The bottom number gives vertical movement (positive = up, negative = down).</p>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Notation</div>
+    <p>\(\vec{AB}\) — the vector from point \(A\) to point \(B\).</p>
+    <p>\(\mathbf{a}\) — a named vector, printed in bold. When writing by hand, underline it instead: \(\underline{a}\,\).</p>
+    <p>Reversing direction flips the signs. If \(\vec{AB} = \begin{pmatrix} 3 \\ -2 \end{pmatrix}\) then \(\vec{BA} = \begin{pmatrix} -3 \\ 2 \end{pmatrix}\).</p>
+  </div>
+
+
+  <!-- ══════ 02 ══════ -->
+  <div class="section-header" id="operations">
+    <span class="section-header__num">02</span>
+    <h2 class="section-header__title">Operations</h2>
+  </div>
+
+  <div class="card-pair">
+    <div class="card card--concept">
+      <div class="card__label">Add / Subtract</div>
+      <p>Work component by component:</p>
+      \[
+        \begin{pmatrix} a \\ b \end{pmatrix} \pm \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} a \pm c \\ b \pm d \end{pmatrix}
+      \]
+      <p>Geometrically, adding vectors places them head to tail.</p>
+    </div>
+    <div class="card card--concept">
+      <div class="card__label">Scalar multiplication</div>
+      <p>Multiply each component by the scalar:</p>
+      \[
+        k\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} ka \\ kb \end{pmatrix}
+      \]
+      <p>If \(\mathbf{b} = k\mathbf{a}\) for some non-zero scalar \(k\), the two vectors are <strong>parallel</strong>. This underpins most proof questions.</p>
+    </div>
+  </div>
+
+  <div class="card card--example">
+    <div class="card__label">Example 1 — Adding and scaling</div>
+    <div class="card__question">
+      Given \(\mathbf{a} = \begin{pmatrix} 4 \\ -1 \end{pmatrix}\) and \(\mathbf{b} = \begin{pmatrix} -2 \\ 5 \end{pmatrix}\), find \(3\mathbf{a} - 2\mathbf{b}\).
+    </div>
+    <div class="step">Scale each vector</div>
+    \[
+      3\mathbf{a} = \begin{pmatrix} 12 \\ -3 \end{pmatrix}, \qquad 2\mathbf{b} = \begin{pmatrix} -4 \\ 10 \end{pmatrix}
+    \]
+    <div class="step">Subtract</div>
+    \[
+      3\mathbf{a} - 2\mathbf{b} = \begin{pmatrix} 12 - (-4) \\ -3 - 10 \end{pmatrix} = \begin{pmatrix} 16 \\ -13 \end{pmatrix}
+    \]
+  </div>
+
+
+  <!-- ══════ 03 ══════ -->
+  <div class="section-header" id="magnitude">
+    <span class="section-header__num">03</span>
+    <h2 class="section-header__title">Magnitude</h2>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Formula</div>
+    <p>The magnitude (length) of a vector uses Pythagoras:</p>
+    \[
+      \left| \begin{pmatrix} x \\ y \end{pmatrix} \right| = \sqrt{x^2 + y^2}
+    \]
+    <p>On the non-calculator paper, leave your answer as a surd if it doesn't simplify to a whole number.</p>
+  </div>
+
+  <div class="card card--example">
+    <div class="card__label">Example 2 — Finding magnitude</div>
+    <div class="card__question">
+      Find \(|\mathbf{v}|\) where \(\mathbf{v} = \begin{pmatrix} -5 \\ 12 \end{pmatrix}\).
+    </div>
+    \[
+      |\mathbf{v}| = \sqrt{(-5)^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13
+    \]
+  </div>
+
+
+  <!-- ══════ 04 ══════ -->
+  <div class="section-header" id="position">
+    <span class="section-header__num">04</span>
+    <h2 class="section-header__title">Position vectors</h2>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Key formula</div>
+    <p>The position vector of a point \(P\) is the vector from the origin \(O\) to \(P\). If \(P = (3, 7)\) then \(\vec{OP} = \begin{pmatrix} 3 \\ 7 \end{pmatrix}\).</p>
+    <p>For two points \(A\) and \(B\) with position vectors \(\mathbf{a}\) and \(\mathbf{b}\):</p>
+    \[
+      \vec{AB} = \mathbf{b} - \mathbf{a}
+    \]
+    <p>Destination minus start.</p>
+  </div>
+
+  <div class="card card--example">
+    <div class="card__label">Example 3 — Using position vectors</div>
+    <div class="card__question">
+      \(P = (2,\, 5)\) and \(Q = (8,\, -1)\). Find \(\vec{PQ}\).
+    </div>
+    <div class="step">Apply \(\vec{PQ} = \mathbf{q} - \mathbf{p}\)</div>
+    \[
+      \vec{PQ} = \begin{pmatrix} 8 \\ -1 \end{pmatrix} - \begin{pmatrix} 2 \\ 5 \end{pmatrix} = \begin{pmatrix} 6 \\ -6 \end{pmatrix}
+    \]
+  </div>
+
+
+  <!-- ══════ 05 ══════ -->
+  <div class="section-header" id="geometry">
+    <span class="section-header__num">05</span>
+    <h2 class="section-header__title">Vector geometry</h2>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Route-finding method</div>
+    <p>Paper 4 vector questions give you a shape with labelled vectors and ask you to express other vectors in terms of \(\mathbf{a}\) and \(\mathbf{b}\). The approach is always the same: pick any path from start to end through known vectors. Going with the arrow is positive, against the arrow is negative. Add them up.</p>
+  </div>
+
+  <div class="card card--example">
+    <div class="card__label">Example 4 — Midpoint in a triangle</div>
+    <div class="card__question">
+      In triangle \(OAB\), \(\vec{OA} = \mathbf{a}\) and \(\vec{OB} = \mathbf{b}\). \(M\) is the midpoint of \(AB\). Find \(\vec{OM}\).
+    </div>
+
+    <!-- Triangle diagram -->
+    <div class="diagram-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="340" height="200" style="font-family: 'DM Sans', system-ui, sans-serif;">
+        <!-- Triangle sides -->
+        <line x1="50" y1="180" x2="160" y2="35" stroke="#1a1a2e" stroke-width="1.8"/>
+        <line x1="50" y1="180" x2="310" y2="180" stroke="#1a1a2e" stroke-width="1.8"/>
+        <line x1="160" y1="35" x2="310" y2="180" stroke="#1a1a2e" stroke-width="1.8"/>
+        <!-- Dashed line O to M -->
+        <line x1="50" y1="180" x2="235" y2="107.5" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="6,4"/>
+        <!-- Arrow on OA -->
+        <polygon points="112,97 105,108 115,107" fill="#1a1a2e"/>
+        <!-- Arrow on OB -->
+        <polygon points="180,180 175,170 185,170" fill="#1a1a2e"/>
+        <!-- Midpoint M dot -->
+        <circle cx="235" cy="107.5" r="3.5" fill="#2563eb"/>
+        <!-- Vertex labels -->
+        <text x="32" y="193" font-size="15" font-weight="600" fill="#1a1a2e">O</text>
+        <text x="150" y="25" font-size="15" font-weight="600" fill="#1a1a2e">A</text>
+        <text x="315" y="188" font-size="15" font-weight="600" fill="#1a1a2e">B</text>
+        <!-- M label -->
+        <text x="243" y="103" font-size="14" font-weight="600" fill="#2563eb">M</text>
+        <!-- Vector labels -->
+        <text x="80" y="100" font-size="13" font-weight="600" font-style="italic" fill="#1a1a2e">a</text>
+        <text x="165" y="198" font-size="13" font-weight="600" font-style="italic" fill="#1a1a2e">b</text>
+      </svg>
+    </div>
+    <div class="step">Find \(\vec{AB}\)</div>
+    \[
+      \vec{AB} = \mathbf{b} - \mathbf{a}
+    \]
+    <div class="step">Find \(\vec{AM}\) (halfway along \(AB\))</div>
+    \[
+      \vec{AM} = \tfrac{1}{2}(\mathbf{b} - \mathbf{a})
+    \]
+    <div class="step">Route \(O \to A \to M\)</div>
+    \[
+      \vec{OM} = \mathbf{a} + \tfrac{1}{2}(\mathbf{b} - \mathbf{a}) = \tfrac{1}{2}\mathbf{a} + \tfrac{1}{2}\mathbf{b} = \boxed{\tfrac{1}{2}(\mathbf{a} + \mathbf{b})}
+    \]
+  </div>
+
+  <div class="card card--tip">
+    <div class="card__label">Worth remembering</div>
+    <p>The midpoint result \(\frac{1}{2}(\mathbf{a} + \mathbf{b})\) appears frequently. More generally, if a point divides \(AB\) in the ratio \(m : n\), its position vector is \(\dfrac{n\mathbf{a} + m\mathbf{b}}{m + n}\).</p>
+  </div>
+
+
+  <!-- ══════ 06 ══════ -->
+  <div class="section-header" id="collinear">
+    <span class="section-header__num">06</span>
+    <h2 class="section-header__title">Proving collinearity</h2>
+  </div>
+
+  <div class="card card--concept">
+    <div class="card__label">Method</div>
+    <p>To show that three points \(X\), \(Y\), \(Z\) lie on a straight line, find two vectors that share a common point (e.g. \(\vec{XY}\) and \(\vec{XZ}\)). If one is a scalar multiple of the other, they are parallel. Since they share point \(X\), the three points must be collinear. State both facts for full marks.</p>
+  </div>
+
+  <div class="card card--example">
+    <div class="card__label">Example 5 — Collinearity proof</div>
+    <div class="card__question">
+      \(\vec{OD} = \mathbf{a} + 2\mathbf{b}\), \(\vec{OE} = 2\mathbf{a}\), \(\vec{OC} = 3\mathbf{a} - 2\mathbf{b}\). Show \(D\), \(E\), \(C\) are collinear.
+    </div>
+    <div class="step">Find \(\vec{DE}\)</div>
+    \[
+      \vec{DE} = 2\mathbf{a} - (\mathbf{a} + 2\mathbf{b}) = \mathbf{a} - 2\mathbf{b}
+    \]
+    <div class="step">Find \(\vec{DC}\)</div>
+    \[
+      \vec{DC} = (3\mathbf{a} - 2\mathbf{b}) - (\mathbf{a} + 2\mathbf{b}) = 2\mathbf{a} - 4\mathbf{b}
+    \]
+    <div class="step">Compare</div>
+    \[
+      \vec{DC} = 2(\mathbf{a} - 2\mathbf{b}) = 2\,\vec{DE}
+    \]
+    <p>\(\vec{DC}\) is a scalar multiple of \(\vec{DE}\) (parallel), and they share point \(D\), so \(D\), \(E\), \(C\) are collinear.</p>
+  </div>
+
+
+  <!-- ══════ 07 EXAM-STYLE ══════ -->
+  <div class="section-header" id="exam">
+    <span class="section-header__num">07</span>
+    <h2 class="section-header__title">Exam-style question</h2>
+  </div>
+
+  <div class="card card--exam">
+    <div class="card__label">Exam-style question &middot; 8 marks</div>
+
+    <!-- ── SVG DIAGRAM ── -->
+    <div class="diagram-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" width="420" height="230" style="font-family: 'DM Sans', system-ui, sans-serif;">
+        <!-- Parallelogram -->
+        <polygon points="60,180 150,40 360,40 270,180" fill="none" stroke="#1a1a2e" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Diagonal OB -->
+        <line x1="60" y1="180" x2="360" y2="40" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="6,4"/>
+        <!-- Diagonal AC -->
+        <line x1="150" y1="40" x2="270" y2="180" stroke="#1a1a2e" stroke-width="1" stroke-dasharray="6,4"/>
+        <!-- Point X at intersection -->
+        <circle cx="210" cy="110" r="3.5" fill="#7c3aed"/>
+        <!-- Vertex labels -->
+        <text x="45" y="195" font-size="15" font-weight="600" fill="#1a1a2e">O</text>
+        <text x="140" y="30" font-size="15" font-weight="600" fill="#1a1a2e">A</text>
+        <text x="363" y="35" font-size="15" font-weight="600" fill="#1a1a2e">B</text>
+        <text x="273" y="198" font-size="15" font-weight="600" fill="#1a1a2e">C</text>
+        <!-- X label -->
+        <text x="218" y="107" font-size="14" font-weight="600" fill="#7c3aed">X</text>
+        <!-- "Diagram NOT accurately drawn" -->
+        <text x="420" y="100" font-size="10" fill="#9ca3af" text-anchor="end" font-style="italic">Diagram NOT</text>
+        <text x="420" y="114" font-size="10" fill="#9ca3af" text-anchor="end" font-style="italic">accurately drawn</text>
+      </svg>
+    </div>
+
+    <div class="card__question">
+      <p>\(OABC\) is a parallelogram.</p>
+      \[
+        \vec{OA} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad \vec{OC} = \begin{pmatrix} 4 \\ 0 \end{pmatrix}
+      \]
+      <p>\(X\) is the point on \(OB\) such that \(OX = kOB\), where \(0 < k < 1\).</p>
+      <p style="margin-top:0.6rem;">(a) Find the vector \(\vec{OB}\) as a column vector. <span class="marks">[1]</span></p>
+      <p>(b) Find, in terms of \(k\): &ensp; (i) \(\vec{OX}\) &ensp; (ii) \(\vec{AX}\) &ensp; (iii) \(\vec{XC}\) <span class="marks">[3]</span></p>
+      <p>(c) Find the value of \(k\) for which \(\vec{AX} = \vec{XC}\). <span class="marks">[2]</span></p>
+      <p>(d) Use your answer to part (c) to show that the diagonals of parallelogram \(OABC\) bisect one another. <span class="marks">[2]</span></p>
+    </div>
+
+    <hr class="part-divider">
+    <div class="part-label">Part (a) <span class="marks">[1]</span></div>
+    <p>In a parallelogram, \(\vec{AB} = \vec{OC}\). So:</p>
+    \[
+      \vec{OB} = \vec{OA} + \vec{AB} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 4 \\ 0 \end{pmatrix} = \begin{pmatrix} 5 \\ 2 \end{pmatrix}
+    \]
+
+    <hr class="part-divider">
+    <div class="part-label">Part (b)(i) <span class="marks">[1]</span></div>
+    <p>\(X\) lies on \(OB\) with \(OX = k \cdot OB\):</p>
+    \[
+      \vec{OX} = k\begin{pmatrix} 5 \\ 2 \end{pmatrix} = \begin{pmatrix} 5k \\ 2k \end{pmatrix}
+    \]
+
+    <hr class="part-divider">
+    <div class="part-label">Part (b)(ii) <span class="marks">[1]</span></div>
+    <p>Route \(A \to O \to X\):</p>
+    \[
+      \vec{AX} = -\vec{OA} + \vec{OX} = \begin{pmatrix} -1 \\ -2 \end{pmatrix} + \begin{pmatrix} 5k \\ 2k \end{pmatrix} = \begin{pmatrix} 5k - 1 \\ 2k - 2 \end{pmatrix}
+    \]
+
+    <hr class="part-divider">
+    <div class="part-label">Part (b)(iii) <span class="marks">[1]</span></div>
+    <p>Route \(X \to O \to C\):</p>
+    \[
+      \vec{XC} = -\vec{OX} + \vec{OC} = \begin{pmatrix} -5k \\ -2k \end{pmatrix} + \begin{pmatrix} 4 \\ 0 \end{pmatrix} = \begin{pmatrix} 4 - 5k \\ -2k \end{pmatrix}
+    \]
+
+    <hr class="part-divider">
+    <div class="part-label">Part (c) <span class="marks">[2]</span></div>
+    <p>Set \(\vec{AX} = \vec{XC}\) and equate components:</p>
+    \[
+      5k - 1 = 4 - 5k \quad \Rightarrow \quad 10k = 5 \quad \Rightarrow \quad k = \tfrac{1}{2}
+    \]
+    <p>Check with bottom components: \(2(\tfrac{1}{2}) - 2 = -1\) and \(-2(\tfrac{1}{2}) = -1\). ✓ &ensp; \(\boxed{k = \tfrac{1}{2}}\)</p>
+
+    <hr class="part-divider">
+    <div class="part-label">Part (d) <span class="marks">[2]</span></div>
+    <p>When \(k = \frac{1}{2}\), we have \(OX = \frac{1}{2}OB\), so \(X\) is the midpoint of diagonal \(OB\).</p>
+    <p>At this same point, \(\vec{AX} = \vec{XC}\), so \(X\) is also the midpoint of diagonal \(AC\).</p>
+    <p>Since both diagonals pass through the same midpoint \(X\), the diagonals of \(OABC\) bisect one another.</p>
+  </div>
+
+  <div class="card card--tip">
+    <div class="card__label">Why this question matters</div>
+    <p>This is a typical 8-mark Paper 4 question. Each part builds on the one before, so getting part (a) right is essential. The proof in part (d) is where most students go quiet — practise writing that final explanation clearly.</p>
+  </div>
+
+
+  <!-- ══════ 08 ══════ -->
+  <div class="section-header" id="mistakes">
+    <span class="section-header__num">08</span>
+    <h2 class="section-header__title">Common mistakes</h2>
+  </div>
+
+  <div class="card-pair">
+    <div class="card card--mistake">
+      <div class="card__label">Direction swap</div>
+      <p>\(\vec{AB} = \mathbf{b} - \mathbf{a}\), not \(\mathbf{a} - \mathbf{b}\). The letter you're going to comes first in the subtraction.</p>
+    </div>
+    <div class="card card--mistake">
+      <div class="card__label">Missing common point</div>
+      <p>Parallel vectors could sit on two separate lines. For collinearity you need to state they also share a point.</p>
+    </div>
+  </div>
+
+  <div class="card-pair">
+    <div class="card card--mistake">
+      <div class="card__label">Midpoint error</div>
+      <p>\(\vec{AM} = \frac{1}{2}\vec{AB}\), not \(\frac{1}{2}\mathbf{a}\). The half applies to the vector along the side, not to the position vector.</p>
+    </div>
+    <div class="card card--mistake">
+      <div class="card__label">Sign when reversing</div>
+      <p>If \(\vec{OA} = \mathbf{a}\) then \(\vec{AO} = -\mathbf{a}\). Forgetting that negative is the most common route-finding error.</p>
+    </div>
+  </div>
+
+
+  <!-- ══════ CTA ══════ -->
+  <div class="cta">
+    <h2>Need help with vectors?</h2>
+    <p>I teach IGCSE Maths one-to-one online. Book a free 30-minute trial and we'll work through it together.</p>
+    <a href="/book" class="cta__btn">Book a Free Trial</a>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 The IGCSE Maths Tutor &middot; theigcsemathstutor.com
+</footer>
+
+</body>
+</html>

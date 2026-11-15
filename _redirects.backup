@@ -1,0 +1,13 @@
+# ===== BACKUP _REDIRECTS (Option B - No .html redirects) =====
+# Use this if Option A causes issues
+# Both .html and clean URLs will return 200, but canonical tags point to clean
+
+# Force www to non-www
+https://www.theigcsemathstutor.com/* https://theigcsemathstutor.com/:splat 301!
+
+# Trailing slashes to clean URLs
+/*/ /:splat 301
+
+# .html files are NOT redirected - they return 200
+# Canonical tags in HTML point to clean URLs
+# Google will understand clean URLs are preferred

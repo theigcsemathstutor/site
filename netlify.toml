@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+# Enable Pretty URLs to automatically serve .html files without extension
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+# Edge Functions - Automatic uppercase to lowercase redirect
+[[edge_functions]]
+  function = "lowercase-redirect"
+  path = "/*"

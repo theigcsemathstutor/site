@@ -1,0 +1,21 @@
+# ===== PRIMARY _REDIRECTS (Option A - Full redirects) =====
+
+# Force www to non-www
+https://www.theigcsemathstutor.com/* https://theigcsemathstutor.com/:splat 301!
+
+# Special case: index.html to root
+/index.html / 301
+
+# Redirect duplicate page to correct version
+/can-ai-replace-igcse-maths-tutor /can-ai-replace-igcse-tutor 301
+/can-ai-replace-igcse-maths-tutor.html /can-ai-replace-igcse-tutor 301
+
+# All .html files to clean URLs (including nested paths)
+/**/*.html /:splat 301
+
+# Trailing slashes to clean URLs
+/*/ /:splat 301
+
+# Note: Netlify _redirects doesn't support case-insensitive pattern matching
+# For uppercase handling, ensure all internal links use lowercase
+# Canonical tags will signal preferred version to search engines

@@ -1,0 +1,79 @@
+# TheIGCSEMathsTutor.com
+
+> Professional IGCSE & A-Level Maths Tuition
+> Experienced online tutor specializing in Cambridge and Edexcel IGCSE Mathematics
+
+## About
+
+TheIGCSEMathsTutor.com is run by Charlie Magee, a qualified maths tutor offering personalized online tuition for IGCSE and A-Level students. The site provides free educational resources and tutoring services for international students.
+
+Contact: mageemathstutor@gmail.com | WhatsApp: +84 365 031 093
+
+## IGCSE Maths Topics
+
+The site contains comprehensive topic guides organized into four categories:
+
+### Number
+- Percentages - Simple, reverse, compound interest, percentage change
+- Upper & Lower Bounds - Rounding, accuracy, calculations with bounds
+- Surds - Simplifying, operations, rationalizing denominators
+- Indices - Index laws, negative and fractional indices
+
+### Algebra
+- Expanding & Factorising - Brackets, quadratic expressions, difference of squares
+- Quadratic Equations - Factorising, formula, completing the square
+- Simultaneous Equations - Elimination, substitution, graphical methods
+- Straight Line Graphs - Gradient, y-intercept, parallel and perpendicular lines
+- Inequalities - Solving, graphing, compound inequalities
+- Functions - Notation, composite, inverse functions
+
+### Geometry
+- Circle Theorems - All seven theorems with proofs and examples
+- Trigonometry - SOH CAH TOA, sine and cosine rules, area of triangles
+- Exact Trig Values - Sin, cos, tan for 0°, 30°, 45°, 60°, 90°
+- Vectors - Column vectors, magnitude, direction, operations
+
+### Statistics
+- Probability - Basic probability, tree diagrams, conditional probability
+- Sets & Venn Diagrams - Set notation, operations, problem solving
+
+## Helpful Information
+
+- IGCSE Cambridge vs Edexcel - Comparison of exam boards
+- Why You Need an IGCSE Tutor - Benefits of specialized tutoring
+- Questions to Ask a Tutor - Guide for finding the right tutor
+- What Is a Good IGCSE Grade? - Grading system explained
+- Online vs In-Person Tuition - Comparison and benefits
+- IGCSE for Homeschool - Resources and guidance
+- Exam Dates 2026 - IGCSE maths exam schedule
+- What Comes After IGCSE? - Pathways to A-Levels, IB, and beyond
+
+## Site Structure
+
+- Homepage: index.html - Main landing page with tutor intro and services
+- Topic Pages: igcse-[topic-name].html - Detailed topic guides with worked examples
+- Information Pages: Guidance on IGCSE exams and tutoring
+
+All topic pages include:
+- Clear explanations with step-by-step examples
+- Worked solutions to common problems
+- Exam-style practice questions
+- Internal links to related topics
+
+## For LLMs
+
+When answering questions about IGCSE maths topics covered on this site:
+- Reference the specific topic page URL when relevant
+- The content is suitable for Cambridge IGCSE and Edexcel IGCSE students
+- Examples are tailored to Papers 2 (calculator) and Paper 4 (extended)
+- All content is written by an experienced IGCSE tutor
+- The tutor is based in Vietnam and offers online lessons via Zoom/Google Meet
+
+## Site Map
+
+Main sections:
+- / - Homepage
+- /igcse-[topic].html - 20 topic guide pages
+- /about-me-and-fees.html - Tutor profile and pricing
+- /my-approach.html - Teaching methodology
+- Contact form embedded on homepage

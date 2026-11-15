@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PAGE TITLE HERE | IGCSE Maths Tutor</title>
+	<meta name="description" content="PAGE DESCRIPTION HERE (≤155 characters)">
+	<link rel="canonical" href="https://theigcsemathstutor.com/PAGE-URL-HERE">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<!-- Fonts inlined below in <style> for performance -->
+	<style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('Poppins/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('Poppins/Poppins-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('Poppins/Poppins-Bold.woff2') format('woff2')}
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #324A6D;
+  background: #FFFFFF;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.3;
+  color: #1C244B;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+/* ==================== WEBSITE TITLE HEADER ==================== */
+.main-header-title {
+  background: #FFFFFF;
+  border-bottom: 2px solid #E5E7EB;
+  padding: 16px 0;
+}
+
+.main-header-title .header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+.header-row-1 {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.website-title-main {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1C244B;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-row-2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-email {
+  color: #324A6D;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header-email:hover {
+  color: #0073aa;
+  text-decoration: underline;
+}
+
+.header-contact-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.header-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #324A6D;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header-whatsapp:hover {
+  color: #25D366;
+}
+
+.header-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  fill: #25D366;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .main-header-title .header-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .website-title-main {
+    font-size: 38px;
+  }
+
+  .header-email {
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .main-header-title {
+    padding: 12px 0;
+  }
+
+  .main-header-title .header-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .header-row-1 {
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .website-title-main {
+    font-size: 22px;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .header-row-2 {
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .header-email {
+    font-size: 13px;
+  }
+
+  .header-whatsapp {
+    position: relative;
+    top: -0.5cm;
+  }
+
+  /* Hide navigation bar on mobile */
+  #site-header {
+    display: none !important;
+  }
+
+  /* Hide logo on mobile */
+  .nav-logo {
+    display: none !important;
+  }
+}
+
+/* ==================== STICKY NAVIGATION WITH LOGO ==================== */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  border-bottom: 2px solid #E5E7EB;
+  padding: 5px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 60px;
+  padding-right: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-content: center;
+}
+
+.nav-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  left: -37px;
+}
+
+/* ==================== NAVIGATION MENU ==================== */
+.site-navigation ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul > li > a {
+  color: #1C244B;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.site-navigation ul > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #1C244B;
+  transition: width 0.35s ease;
+}
+
+.site-navigation ul > li > a:hover::after {
+  width: 100%;
+}
+
+.site-navigation ul > li > a:hover {
+  color: #1C244B;
+}
+
+/* Dropdown arrow */
+.site-navigation ul.menu li.menu-item-has-children > a::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  margin-left: 6px;
+  vertical-align: middle;
+}.site-navigation .sub-menu .menu-item-has-children>a::before{display:none!important}
+
+/* ==================== DROPDOWN MENUS ==================== */
+ul.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.7) 0%, rgba(10, 40, 120, 0.7) 50%, rgba(5, 25, 90, 0.7) 100%);
+  border: 1px solid rgba(91, 181, 214, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  padding-top: 16px;
+  min-width: 200px;
+  z-index: 1001;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Feathered blur edge effect */
+ul.sub-menu::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.1) 0%, rgba(10, 40, 120, 0.08) 50%, rgba(5, 25, 90, 0.1) 100%);
+  border-radius: 16px;
+  z-index: -1;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Invisible bridge */
+.menu-item-has-children > .sub-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: transparent;
+}
+
+/* Show dropdown on hover */
+.menu-item-has-children:hover > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Submenu items */
+.sub-menu li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.sub-menu li a {
+  display: block;
+  color: white;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  text-decoration: none;
+}
+
+.sub-menu li a:hover {
+  background-color: rgba(91, 181, 214, 0.15);
+  padding-left: 28px;
+}
+
+/* Nested dropdowns */
+.sub-menu .sub-menu {
+  left: 100%;
+  top: -8px;
+  margin-left: 4px;
+  transform: none;
+}
+
+.sub-menu .menu-item-has-children > a::after {
+  content: '▶';
+  position: absolute;
+  right: 12px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* ==================== MOBILE-ONLY NAVIGATION ==================== */
+.mobile-nav-container {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-nav-container {
+    display: block;
+    position: relative;
+  }
+
+  .mobile-hamburger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    width: 50px;
+    height: 50px;
+    background: #F59E0B;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .mobile-hamburger span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #FFFFFF;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+  }
+
+  .mobile-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+
+  .mobile-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #FFFFFF;
+    z-index: 1000;
+    padding: 80px 20px 20px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-navigation.mobile-menu-open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-menu-item {
+    border-bottom: 1px solid #E5E7EB;
+  }
+
+  .mobile-menu-item > a {
+    display: block;
+    padding: 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1C244B;
+  }
+
+  .mobile-has-children > a {
+    position: relative;
+    padding-right: 40px;
+  }
+
+  .mobile-has-children > a::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    transition: transform 0.3s;
+  }
+
+  .mobile-has-children.submenu-open > a::after {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .mobile-sub-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .mobile-has-children.submenu-open > .mobile-sub-menu {
+    max-height: 2000px;
+  }
+
+  .mobile-sub-menu li {
+    padding-left: 20px;
+  }
+
+  .mobile-sub-menu a {
+    display: block;
+    padding: 12px 0;
+    font-size: 16px;
+    color: #324A6D;
+    font-weight: 500;
+  }
+
+  .mobile-sub-menu .mobile-sub-menu {
+    padding-left: 20px;
+  }
+}
+
+/* ==================== USEFUL INFO FOOTER ==================== */
+.useful-info-footer {
+  background: #F3F4F6;
+  padding: 60px 20px;
+  margin-top: 80px;
+}
+
+.useful-info-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.useful-info-footer h2 {
+  text-align: center;
+  font-size: 36px;
+  color: #1C244B;
+  margin-bottom: 16px;
+}
+
+.useful-info-divider {
+  width: 100px;
+  height: 4px;
+  background: #F59E0B;
+  border: none;
+  margin: 0 auto 48px;
+}
+
+.useful-info-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.useful-info-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.info-icon {
+  width: 48px;
+  height: 48px;
+  background: #F59E0B;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #FFFFFF;
+}
+
+.info-icon--math {
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: 'Times New Roman', serif;
+}
+
+.info-content h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #1C244B;
+}
+
+.info-content h3 a {
+  color: #1C244B;
+  transition: color 0.2s;
+}
+
+.info-content h3 a:hover {
+  color: #F59E0B;
+}
+
+.info-content p {
+  font-size: 16px;
+  color: #324A6D;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.back-to-top {
+  position: absolute;
+  bottom: -20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: #F59E0B;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: #DC8909;
+  transform: translateY(-4px);
+}
+
+.back-to-top svg {
+  width: 24px;
+  height: 24px;
+  stroke: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+  .useful-info-footer {
+    padding: 40px 20px;
+  }
+
+  .useful-info-footer h2 {
+    font-size: 28px;
+  }
+
+  .useful-info-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ==================== PAGE-SPECIFIC STYLES ==================== */
+/* Add your page-specific CSS below this line */
+
+	</style>
+</head>
+<body>
+
+<!-- WEBSITE TITLE HEADER -->
+<div class="main-header-title">
+  <div class="header-container">
+    <div class="header-row-1">
+      <div class="website-title-main">TheIGCSEMathsTutor.com</div>
+    </div>
+    <div class="header-row-2">
+      <div class="header-contact-row">
+        <a href="mailto:mageemathstutor@gmail.com" class="header-email">
+          mageemathstutor@gmail.com
+        </a>
+        <a href="https://wa.me/447783094886" class="header-whatsapp" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          +44 7783 094886
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header id="site-header">
+	<div class="header-inner">
+		<div class="nav-wrapper">
+			<img src="images/cropped-magee.png" alt="TheIGCSEMathsTutor Logo" class="nav-logo">
+
+			<nav class="site-navigation" aria-label="Main menu">
+				<ul id="menu-primary-menu" class="menu">
+					<li class="menu-item"><a href="index.html">Home</a></li>
+					<li class="menu-item menu-item-has-children"><a href="#">About Me</a>
+						<ul class="sub-menu">
+							<li class="menu-item"><a href='about-me-and-fees.html'>About Me and Fees</a></li>
+							<li class="menu-item"><a href='my-approach.html'>How My Tuition Works</a></li>
+						</ul>
+					</li>
+					<li class="menu-item"><a href="index.html#contact">Contact</a></li>
+					<li class="menu-item menu-item-has-children"><a href="igcse-topics.html">IGCSE Topics</a>
+						<ul class="sub-menu">
+							<li class="menu-item menu-item-has-children"><a href="#">Number</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-percentages.html'>Percentages</a></li>
+									<li class="menu-item"><a href='igcse-upper-lower-bounds.html'>Upper &amp; Lower Bounds</a></li>
+									<li class="menu-item"><a href='igcse-surds.html'>Surds</a></li>
+									<li class="menu-item"><a href='igcse-indices.html'>Indices</a></li>
+								</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Algebra</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-expanding-and-factorising.html'>Expanding &amp; Factorising</a></li>
+								<li class="menu-item"><a href='igcse-algebraic-fractions.html'>Algebraic Fractions</a></li>
+									<li class="menu-item"><a href='igcse-quadratic-equations.html'>Quadratic Equations</a></li>
+									<li class="menu-item"><a href='igcse-simultaneous-equations.html'>Simultaneous Equations</a></li>
+									<li class="menu-item"><a href='igcse-straight-line-graphs.html'>Straight Line Graphs</a></li>
+									<li class="menu-item"><a href='igcse-inequalities.html'>Inequalities</a></li>
+									<li class="menu-item"><a href='igcse-functions.html'>Functions</a></li>
+								<li class="menu-item"><a href='igcse-differentiation.html'>Differentiation</a></li>
+					</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Geometry</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-circle-theorems.html'>Circle Theorems</a></li>
+									<li class="menu-item"><a href='igcse-trigonometry.html'>Trigonometry</a></li>
+									<li class="menu-item"><a href='igcse-exact-trig-values.html'>Exact Trig Values</a></li>
+									<li class="menu-item"><a href='igcse-vectors.html'>Vectors</a></li>
+								</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Statistics</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-probability.html'>Probability</a></li>
+									<li class="menu-item"><a href='igcse-sets-venn-diagrams.html'>Sets &amp; Venn Diagrams</a></li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+					<li class="menu-item"><a href="igcse-past-papers.html">Past Paper Library</a></li>
+					<li class="menu-item menu-item-has-children"><a href="#">Helpful Information</a>
+						<ul class="sub-menu">
+							<li class="menu-item"><a href='igcse-exam-boards.html'>IGCSE Cambridge vs Edexcel</a></li>
+							<li class="menu-item"><a href='igcse-vs-gcse-tutor.html'>Why You Need an IGCSE Tutor</a></li>
+						<li class="menu-item"><a href='can-ai-replace-igcse-tutor.html'>Can AI Replace an IGCSE Tutor?</a></li>
+							<li class="menu-item"><a href='questions-to-ask-igcse-tutor.html'>Questions to Ask a Tutor</a></li>
+							<li class="menu-item"><a href='what-is-a-good-igcse-grade.html'>What Is a Good IGCSE Grade?</a></li>
+							<li class="menu-item"><a href='online-vs-in-person-tuition.html'>Online vs In-Person Tuition</a></li>
+							<li class="menu-item"><a href='igcse-homeschool.html'>IGCSE for Homeschool</a></li>
+							<li class="menu-item"><a href='igcse-maths-exam-dates.html'>Exam Dates 2026</a></li>
+							<li class="menu-item"><a href='what-comes-after-igcse.html'>What Comes After IGCSE?</a></li>
+						</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<!-- Mobile Navigation -->
+<div class="mobile-nav-container">
+	<button class="mobile-hamburger" aria-label="Toggle menu" aria-expanded="false">
+		<span></span>
+		<span></span>
+		<span></span>
+	</button>
+
+	<nav class="mobile-navigation" aria-label="Mobile menu">
+		<ul class="mobile-menu">
+			<li class="mobile-menu-item"><a href="index.html">Home</a></li>
+			<li class="mobile-menu-item mobile-has-children"><a href="#">About Me</a>
+				<ul class="mobile-sub-menu">
+					<li><a href='about-me-and-fees.html'>About Me and Fees</a></li>
+					<li><a href='my-approach.html'>How My Tuition Works</a></li>
+				</ul>
+			</li>
+			<li class="mobile-menu-item"><a href="index.html#contact">Contact</a></li>
+			<li class="mobile-menu-item mobile-has-children"><a href="igcse-topics.html">IGCSE Topics</a>
+				<ul class="mobile-sub-menu">
+					<li class="mobile-has-children"><a href="#">Number</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-percentages.html'>Percentages</a></li>
+							<li><a href='igcse-upper-lower-bounds.html'>Upper &amp; Lower Bounds</a></li>
+							<li><a href='igcse-surds.html'>Surds</a></li>
+							<li><a href='igcse-indices.html'>Indices</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Algebra</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-expanding-and-factorising.html'>Expanding &amp; Factorising</a></li>
+							<li><a href='igcse-quadratic-equations.html'>Quadratic Equations</a></li>
+							<li><a href='igcse-simultaneous-equations.html'>Simultaneous Equations</a></li>
+							<li><a href='igcse-straight-line-graphs.html'>Straight Line Graphs</a></li>
+							<li><a href='igcse-inequalities.html'>Inequalities</a></li>
+							<li><a href='igcse-functions.html'>Functions</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Geometry</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-circle-theorems.html'>Circle Theorems</a></li>
+							<li><a href='igcse-trigonometry.html'>Trigonometry</a></li>
+							<li><a href='igcse-exact-trig-values.html'>Exact Trig Values</a></li>
+							<li><a href='igcse-vectors.html'>Vectors</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Statistics</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-probability.html'>Probability</a></li>
+							<li><a href='igcse-sets-venn-diagrams.html'>Sets &amp; Venn Diagrams</a></li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li class="mobile-menu-item"><a href="igcse-past-papers.html">Past Paper Library</a></li>
+			<li class="mobile-menu-item mobile-has-children"><a href="#">Helpful Information</a>
+				<ul class="mobile-sub-menu">
+					<li><a href='igcse-exam-boards.html'>IGCSE Cambridge vs Edexcel</a></li>
+					<li><a href='igcse-vs-gcse-tutor.html'>Why You Need an IGCSE Tutor</a></li>
+					<li><a href='can-ai-replace-igcse-tutor.html'>Can AI Replace an IGCSE Tutor?</a></li>
+					<li><a href='questions-to-ask-igcse-tutor.html'>Questions to Ask a Tutor</a></li>
+					<li><a href='what-is-a-good-igcse-grade.html'>What Is a Good IGCSE Grade?</a></li>
+					<li><a href='online-vs-in-person-tuition.html'>Online vs In-Person Tuition</a></li>
+					<li><a href='igcse-homeschool.html'>IGCSE for Homeschool</a></li>
+					<li><a href='igcse-maths-exam-dates.html'>Exam Dates 2026</a></li>
+					<li><a href='what-comes-after-igcse.html'>What Comes After IGCSE?</a></li>
+				</ul>
+			</li>
+		</ul>
+	</nav>
+</div>
+
+<!-- ============================================ -->
+<!-- YOUR PAGE CONTENT GOES HERE -->
+<!-- ============================================ -->
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 60px 20px;">
+	<h1>Page Heading</h1>
+	<p>Your page content goes here...</p>
+</section>
+
+<!-- ============================================ -->
+
+<!-- USEFUL INFO FOOTER -->
+<section class="useful-info-footer">
+  <div class="useful-info-container">
+    <h2>Useful Info</h2>
+    <hr class="useful-info-divider">
+    <div class="useful-info-list">
+      <!-- YouTube -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href="https://www.youtube.com/@MageeMathsTutor" target="_blank">YouTube</a></h3>
+          <p>Watch maths tutorials and topic explanations</p>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" x2="8" y1="13" y2="13"/>
+            <line x1="16" x2="8" y1="17" y2="17"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href='index.html#contact'>Enquiry Form</a></h3>
+          <p>For the quickest response, please fill in an enquiry form.</p>
+        </div>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href="https://wa.me/447783094886" target="_blank">WhatsApp</a></h3>
+          <p>Message me directly on WhatsApp for a quick response.</p>
+        </div>
+      </div>
+
+      <!-- Past Papers -->
+      <div class="useful-info-item">
+        <div class="info-icon info-icon--math">
+          <span>📄</span>
+        </div>
+        <div class="info-content">
+          <h3><a href='igcse-past-papers.html'>Past Paper Library</a></h3>
+          <p>Access IGCSE past papers for exam practice.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" title="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<script>
+// Mobile Hamburger Menu Toggle
+(function() {
+  const hamburger = document.querySelector('.mobile-hamburger');
+  const nav = document.querySelector('.mobile-navigation');
+  const menuItemsWithChildren = document.querySelectorAll('.mobile-has-children');
+
+  if (hamburger && nav) {
+    hamburger.addEventListener('click', function() {
+      this.classList.toggle('active');
+      nav.classList.toggle('mobile-menu-open');
+      const isExpanded = this.classList.contains('active');
+      this.setAttribute('aria-expanded', isExpanded);
+    });
+
+    menuItemsWithChildren.forEach(function(item) {
+      const link = item.querySelector(':scope > a');
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        item.classList.toggle('submenu-open');
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !nav.contains(e.target)) {
+        hamburger.classList.remove('active');
+        nav.classList.remove('mobile-menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 767) {
+        hamburger.classList.remove('active');
+        nav.classList.remove('mobile-menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        menuItemsWithChildren.forEach(function(item) {
+          item.classList.remove('submenu-open');
+        });
+      }
+    });
+  }
+})();
+
+// Smooth scroll to top
+document.querySelectorAll('a[href="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

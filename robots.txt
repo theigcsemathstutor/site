@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /homepage-backup-
+Disallow: /homepage.html
+
+Sitemap: https://theigcsemathstutor.com/sitemap.xml

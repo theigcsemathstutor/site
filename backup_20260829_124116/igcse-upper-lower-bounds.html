@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<title>IGCSE Upper &amp; Lower Bounds Explained - Step-by-Step Guide | The IGCSE Maths Tutor</title>
+	<link rel="canonical" href="https://theigcsemathstutor.com/igcse-upper-lower-bounds.html" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="IGCSE Upper & Lower Bounds Explained - Step-by-Step Guide | The IGCSE Maths Tutor" />
+	<meta name="description" content="Master IGCSE upper and lower bounds with clear worked examples. Finding bounds, bounds in calculations for area, speed and density — everything you need for Papers 2 and 4." />
+	<meta property="og:description" content="Master IGCSE upper and lower bounds with clear worked examples. Finding bounds, bounds in calculations for area, speed and density — everything you need for Papers 2 and 4." />
+	<meta property="og:url" content="https://theigcsemathstutor.com/igcse-upper-lower-bounds.html" />
+	<meta property="og:site_name" content="The iGCSE Maths Tutor" />
+	<meta property="og:image" content="images/charlie-website-pic.webp" />
+	<meta property="og:image:width" content="400" />
+	<meta property="og:image:height" content="400" />
+
+	<link rel="icon" href="images/magee-150x150.png" sizes="32x32" />
+	<link rel="icon" href="images/magee-300x300.png" sizes="192x192" />
+	<link rel="apple-touch-icon" href="images/magee-300x300.png" />
+	<link rel="preload" href="Poppins/Poppins-Medium.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="Poppins/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="Poppins/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Fonts inlined below in <style> for performance -->
+	<!-- MathJax for LaTeX rendering -->
+	<script>
+		MathJax = {
+			tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+			svg: { fontCache: 'global' }
+		};
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+	<style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('Poppins/Poppins-Medium.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('Poppins/Poppins-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('Poppins/Poppins-Bold.woff2') format('woff2')}
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #324A6D;
+  background: #FFFFFF;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.3;
+  color: #1C244B;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+/* ==================== WEBSITE TITLE HEADER ==================== */
+.main-header-title {
+  background: #FFFFFF;
+  border-bottom: 2px solid #E5E7EB;
+  padding: 16px 0;
+}
+
+.main-header-title .header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 60px;
+  padding-right: 60px;
+}
+
+.header-row-1 {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.website-title-main {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1C244B;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-row-2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-email {
+  color: #324A6D;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header-email:hover {
+  color: #0073aa;
+  text-decoration: underline;
+}
+
+.header-contact-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.header-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #324A6D;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header-whatsapp:hover {
+  color: #25D366;
+}
+
+.header-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  fill: #25D366;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .main-header-title .header-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .website-title-main {
+    font-size: 38px;
+  }
+
+  .header-email {
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .main-header-title {
+    padding: 12px 0;
+  }
+
+  .main-header-title .header-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .header-row-1 {
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .website-title-main {
+    font-size: 22px;
+    text-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .header-row-2 {
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .header-email {
+    font-size: 13px;
+  }
+
+  .header-whatsapp {
+    position: relative;
+    top: -0.5cm;
+  }
+
+  /* Hide navigation bar on mobile */
+  #site-header {
+    display: none !important;
+  }
+
+  /* Hide logo on mobile */
+  .nav-logo {
+    display: none !important;
+  }
+
+  /* Make display equations horizontally scrollable on mobile */
+  mjx-container[display="true"] {
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+  }
+}
+
+/* ==================== STICKY NAVIGATION WITH LOGO ==================== */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  border-bottom: 2px solid #E5E7EB;
+  padding: 5px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 60px;
+  padding-right: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-content: center;
+}
+
+.nav-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  left: -37px;
+}
+
+/* ==================== NAVIGATION MENU ==================== */
+.site-navigation ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul > li > a {
+  color: #1C244B;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.site-navigation ul > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #1C244B;
+  transition: width 0.35s ease;
+}
+
+.site-navigation ul > li > a:hover::after {
+  width: 100%;
+}
+
+.site-navigation ul > li > a:hover {
+  color: #1C244B;
+}
+
+/* Dropdown arrow */
+.site-navigation ul.menu li.menu-item-has-children > a::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  margin-left: 6px;
+  vertical-align: middle;
+}.site-navigation .sub-menu .menu-item-has-children>a::before{display:none!important}
+
+/* Remove down arrow from nested submenu items */
+
+
+/* Right-pointing arrow for nested submenu items */
+
+
+/* ==================== DROPDOWN MENUS ==================== */
+ul.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.7) 0%, rgba(10, 40, 120, 0.7) 50%, rgba(5, 25, 90, 0.7) 100%);
+  border: 1px solid rgba(91, 181, 214, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  padding: 8px 0;
+  padding-top: 16px;
+  min-width: 200px;
+  z-index: 1001;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Feathered blur edge effect */
+ul.sub-menu::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.1) 0%, rgba(10, 40, 120, 0.08) 50%, rgba(5, 25, 90, 0.1) 100%);
+  border-radius: 16px;
+  z-index: -1;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Invisible bridge */
+.menu-item-has-children > .sub-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: transparent;
+}
+
+/* Show dropdown on hover */
+.menu-item-has-children:hover > .sub-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* Nested submenus (third level) - position to the right */
+
+/* Invisible bridge for nested submenus */
+.sub-menu .menu-item-has-children > .sub-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 10px;
+  height: 100%;
+  background: transparent;
+}
+
+.sub-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Dropdown link styles - override main nav styles */
+.site-navigation ul.sub-menu > li > a,
+.site-navigation .sub-menu a,
+ul.sub-menu li a,
+.sub-menu a {
+  display: block !important;
+  padding: 10px 20px !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+  position: relative !important;
+}
+
+/* Remove underline animation from dropdown links */
+.site-navigation ul.sub-menu > li > a::after,
+.site-navigation .sub-menu a::after,
+ul.sub-menu li a::after,
+.sub-menu a::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Dropdown link hover states */
+.site-navigation ul.sub-menu > li > a:hover,
+.site-navigation .sub-menu a:hover,
+ul.sub-menu li a:hover,
+.sub-menu a:hover,
+.sub-menu a:focus,
+.sub-menu a:visited {
+  background: rgba(91, 181, 214, 0.4) !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+/* Ensure no underline on hover */
+.site-navigation ul.sub-menu > li > a:hover::after,
+.sub-menu a:hover::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Responsive navigation */
+@media (max-width: 1023px) {
+  .header-inner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nav-wrapper {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-logo {
+    left: 0;
+  }
+
+  .site-navigation ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sub-menu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    border-top: 1px solid #E5E7EB;
+    margin-top: 8px;
+    padding-left: 16px;
+  }
+}
+
+/* ==================== MOBILE-ONLY NAVIGATION ==================== */
+/* Hide on desktop */
+.mobile-nav-container {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-nav-container {
+    display: block;
+  }
+
+  /* Hamburger button - floating at top center */
+  .mobile-hamburger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(100, 130, 180, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 1002;
+  }
+
+  .mobile-hamburger span {
+    display: block;
+    width: 22px;
+    height: 3px;
+    background-color: #FFFFFF;
+    margin: 3px 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+
+  /* Hamburger animation when open - forms X */
+  .mobile-hamburger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  .mobile-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-hamburger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
+  /* Full screen mobile navigation */
+  .mobile-navigation {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    z-index: 1001;
+    overflow-y: auto;
+    padding: 160px 0 100px 0;
+  }
+
+  .mobile-navigation.mobile-menu-open {
+    display: block;
+  }
+
+  .mobile-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-menu-item {
+    border-bottom: 1px solid #E5E7EB;
+    text-align: center;
+  }
+
+  .mobile-menu-item > a {
+    display: block;
+    padding: 18px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1C244B;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .mobile-sub-menu {
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: #f5f5f5;
+  }
+
+  .mobile-has-children.submenu-open > .mobile-sub-menu {
+    display: block;
+  }
+
+  .mobile-sub-menu li {
+    border-bottom: 1px solid #E5E7EB;
+    text-align: center;
+  }
+
+  .mobile-sub-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-sub-menu a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 16px;
+    color: #324A6D;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .mobile-sub-menu a:hover {
+    background: #eaeaea;
+  }
+}
+
+/* ==================== PAGE CONTENT ==================== */
+.page-content {
+  padding: 80px 0;
+  background: white;
+}
+
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* ==================== ARTICLE STYLES ==================== */
+.article-section h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #1C244B;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.article-intro {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #324A6D;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.syllabus-tag {
+  display: inline-block;
+  background: #f59e0b;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  margin-bottom: 40px;
+}
+
+.igcse-specific-tag {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Table of Contents */
+.toc {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 25px 30px;
+  margin-bottom: 50px;
+  border-left: 4px solid #f59e0b;
+}
+
+.toc__title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f59e0b;
+  margin-bottom: 15px;
+}
+
+.toc ol {
+  padding-left: 20px;
+  margin: 0;
+  columns: 2;
+  column-gap: 30px;
+}
+
+.toc li {
+  padding: 5px 0;
+  font-size: 15px;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: #324A6D;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.toc a:hover {
+  color: #f59e0b;
+}
+
+@media (max-width: 600px) {
+  .toc ol { columns: 1; }
+}
+
+/* Section Headers */
+.section-header {
+  margin-top: 60px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.section-header__num {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+  padding: 4px 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.section-header__title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1C244B;
+}
+
+/* Cards - Base */
+.card {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 25px 30px;
+  margin-bottom: 20px;
+  border-left: 4px solid #E5E7EB;
+}
+
+.card__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.card p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Card Types */
+.card--concept {
+  border-left-color: #2563eb;
+}
+.card--concept .card__label {
+  color: #2563eb;
+}
+
+.card--example {
+  border-left-color: #059669;
+}
+.card--example .card__label {
+  color: #059669;
+}
+
+.card--tip {
+  border-left-color: #f59e0b;
+}
+.card--tip .card__label {
+  color: #f59e0b;
+}
+
+.card--mistake {
+  border-left-color: #dc2626;
+}
+.card--mistake .card__label {
+  color: #dc2626;
+}
+
+/* Step Labels */
+.step {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.card--example .step {
+  color: #059669;
+}
+
+/* Card Pair Grid */
+.card-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.card-pair .card {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .card-pair { grid-template-columns: 1fr; }
+}
+
+/* Internal topic links */
+.article-section a[href^="igcse-"] {
+  color: #3b82f6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.article-section a[href^="igcse-"]:hover {
+  color: #2563eb;
+}
+
+/* Diagram wrap */
+.diagram-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.diagram-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* MathJax Display Equations */
+mjx-container[jax="SVG"][display="true"] {
+  margin: 15px 0 !important;
+  overflow-x: auto;
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #1a365d 100%);
+  border-radius: 12px;
+  padding: 50px 40px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.cta-section p {
+  color: #8ba3b9;
+  font-size: 16px;
+  max-width: 500px;
+  margin: 0 auto 25px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: white !important;
+  padding: 16px 40px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #d97706;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .article-section h1 {
+    font-size: 36px;
+  }
+
+  .section-header__title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  .page-container {
+    padding: 0 20px;
+    overflow-x: hidden;
+  }
+
+  .page-content {
+    padding: 50px 0;
+  }
+
+  .article-section h1 {
+    font-size: 28px;
+  }
+
+  .article-intro {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .toc {
+    padding: 20px;
+  }
+
+  /* Make tables scrollable */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ==================== SMOOTH SCROLL ==================== */
+html {
+  scroll-behavior: smooth;
+}
+
+details.solution-toggle{margin-top:15px}details.solution-toggle summary{cursor:pointer;color:#059669;font-weight:600;font-size:14px;padding:8px 0;user-select:none;list-style:none;display:flex;align-items:center;gap:6px}details.solution-toggle summary::-webkit-details-marker{display:none}details.solution-toggle summary::before{content:'▶';font-size:10px;transition:transform 0.2s}details.solution-toggle[open] summary::before{transform:rotate(90deg)}details.solution-toggle .solution-content{padding:15px 0 5px 0}
+
+/* ==================== USEFUL INFO FOOTER ==================== */
+.useful-info-footer {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #1a365d 100%);
+  padding: 60px 0 80px 0;
+  position: relative;
+}
+
+.useful-info-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.useful-info-footer h2 {
+  text-align: left;
+  font-size: 28px;
+  font-weight: 500;
+  color: #5bb5d6 !important;
+  margin-bottom: 20px;
+}
+
+.useful-info-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 40px;
+}
+
+.useful-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.useful-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.useful-info-item .info-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #5bb5d6 !important;
+  margin-top: 2px;
+}
+
+.useful-info-item .info-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.useful-info-item .info-icon--math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.useful-info-item .info-icon--math span {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #5bb5d6;
+}
+
+.useful-info-item .info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.useful-info-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: white !important;
+  margin: 0;
+}
+
+.useful-info-item h3 a {
+  color: white !important;
+  text-decoration: none !important;
+}
+
+.useful-info-item h3 a:hover {
+  text-decoration: underline !important;
+}
+
+.useful-info-item p {
+  font-size: 15px;
+  color: #8ba3b9 !important;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.useful-info-item p a {
+  color: #8ba3b9 !important;
+  text-decoration: none !important;
+}
+
+.useful-info-item p a:hover {
+  color: #5bb5d6 !important;
+  text-decoration: underline !important;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: absolute;
+  bottom: 30px;
+  right: 60px;
+  width: 50px;
+  height: 50px;
+  background: rgba(91, 181, 214, 0.4) !important;
+  border: 2px solid #5bb5d6 !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5bb5d6 !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: rgba(91, 181, 214, 0.4) !important;
+  transform: translateY(-3px);
+}
+
+.back-to-top svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 768px) {
+  .useful-info-container {
+    padding: 0 30px;
+  }
+
+  .useful-info-footer h2 {
+    font-size: 24px;
+  }
+
+  .back-to-top {
+    right: 30px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .useful-info-container {
+    padding: 0 20px;
+  }
+
+  .useful-info-item h3 {
+    font-size: 16px;
+  }
+
+  .useful-info-item p {
+    font-size: 14px;
+  }
+
+  .back-to-top {
+    right: 20px;
+  }
+}
+
+	
+.site-navigation ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation ul > li > a {
+  color: #1C244B;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.site-navigation ul > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #1C244B;
+  transition: width 0.35s ease;
+}
+
+.site-navigation ul > li > a:hover::after {
+  width: 100%;
+}
+
+.site-navigation ul > li > a:hover {
+  color: #1C244B;
+}
+
+/* Dropdown arrow */
+.site-navigation ul.menu li.menu-item-has-children > a::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Remove arrows from nested category menus (Number, Algebra, etc) */
+.site-navigation .sub-menu .menu-item-has-children > a::before {
+  display: none !important;
+}
+
+/* ==================== DROPDOWN MENUS ==================== */
+ul.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.7) 0%, rgba(10, 40, 120, 0.7) 50%, rgba(5, 25, 90, 0.7) 100%);
+  border: 1px solid rgba(91, 181, 214, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  padding: 8px 0;
+  padding-top: 16px;
+  min-width: 200px;
+  z-index: 1001;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Feathered blur edge effect */
+ul.sub-menu::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.1) 0%, rgba(10, 40, 120, 0.08) 50%, rgba(5, 25, 90, 0.1) 100%);
+  border-radius: 16px;
+  z-index: -1;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Invisible bridge */
+.menu-item-has-children > .sub-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: transparent;
+}
+
+/* Show dropdown on hover */
+.menu-item-has-children:hover > .sub-menu {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Nested submenus (third level) - position to the right */
+.sub-menu .sub-menu {
+  top: -16px !important;
+  left: 100% !important;
+  transform: translateX(0) !important;
+  margin-left: 5px !important;
+  z-index: 1002 !important;
+  background: linear-gradient(135deg, rgba(0, 30, 100, 0.7) 0%, rgba(10, 40, 120, 0.7) 50%, rgba(5, 25, 90, 0.7) 100%) !important;
+  border: 1px solid rgba(91, 181, 214, 0.3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Invisible bridge for nested submenus */
+.sub-menu .menu-item-has-children > .sub-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 10px;
+  height: 100%;
+  background: transparent;
+}
+
+.sub-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Dropdown link styles - override main nav styles */
+.site-navigation ul.sub-menu > li > a,
+.site-navigation .sub-menu a,
+ul.sub-menu li a,
+.sub-menu a {
+  display: block !important;
+  padding: 10px 20px !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important;
+  position: relative !important;
+}
+
+/* Remove underline animation from dropdown links */
+.site-navigation ul.sub-menu > li > a::after,
+.site-navigation .sub-menu a::after,
+ul.sub-menu li a::after,
+.sub-menu a::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Dropdown link hover states */
+.site-navigation ul.sub-menu > li > a:hover,
+.site-navigation .sub-menu a:hover,
+ul.sub-menu li a:hover,
+.sub-menu a:hover,
+.sub-menu a:focus,
+.sub-menu a:visited {
+  background: rgba(91, 181, 214, 0.4) !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+/* Ensure no underline on hover */
+.site-navigation ul.sub-menu > li > a:hover::after,
+.sub-menu a:hover::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Responsive navigation */
+
+</style>
+</head>
+<body>
+
+<!-- WEBSITE TITLE HEADER -->
+<div class="main-header-title">
+  <div class="header-container">
+    <div class="header-row-1">
+      <div class="website-title-main">TheIGCSEMathsTutor.com</div>
+    </div>
+    <div class="header-row-2">
+      <div class="header-contact-row">
+        <a href="mailto:mageemathstutor@gmail.com" class="header-email">
+          mageemathstutor@gmail.com
+        </a>
+        <a href="https://wa.me/84365031093" class="header-whatsapp" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+          +84 365 031 093
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header id="site-header" class="site-header">
+	<div class="header-inner">
+		<div class="nav-wrapper">
+			<img src="images/cropped-magee.png" alt="TheIGCSEMathsTutor Logo" class="nav-logo">
+
+			<nav class="site-navigation" aria-label="Main menu">
+				<ul id="menu-primary-menu" class="menu">
+					<li class="menu-item current-menu-item"><a href="index.html" aria-current="page">Home</a></li>
+					<li class="menu-item menu-item-has-children"><a href="#">About Me</a>
+						<ul class="sub-menu">
+							<li class="menu-item"><a href='about-me-and-fees.html'>About Me and Fees</a></li>
+							<li class="menu-item"><a href='my-approach.html'>How My Tuition Works</a></li>
+						</ul>
+					</li>
+					<li class="menu-item"><a href="#contact">Contact</a></li>
+					<li class="menu-item menu-item-has-children"><a href="#">IGCSE Topics</a>
+						<ul class="sub-menu">
+							<li class="menu-item menu-item-has-children"><a href="#">Number</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-percentages.html'>Percentages</a></li>
+									<li class="menu-item"><a href='igcse-upper-lower-bounds.html'>Upper &amp; Lower Bounds</a></li>
+									<li class="menu-item"><a href='igcse-surds.html'>Surds</a></li>
+									<li class="menu-item"><a href='igcse-indices.html'>Indices</a></li>
+								</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Algebra</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-expanding-and-factorising.html'>Expanding &amp; Factorising</a></li>
+								<li class="menu-item"><a href='igcse-algebraic-fractions.html'>Algebraic Fractions</a></li>
+									<li class="menu-item"><a href='igcse-quadratic-equations.html'>Quadratic Equations</a></li>
+									<li class="menu-item"><a href='igcse-simultaneous-equations.html'>Simultaneous Equations</a></li>
+									<li class="menu-item"><a href='igcse-straight-line-graphs.html'>Straight Line Graphs</a></li>
+									<li class="menu-item"><a href='igcse-inequalities.html'>Inequalities</a></li>
+									<li class="menu-item"><a href='igcse-functions.html'>Functions</a></li>
+								<li class="menu-item"><a href='igcse-differentiation.html'>Differentiation</a></li>
+					</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Geometry</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-circle-theorems.html'>Circle Theorems</a></li>
+									<li class="menu-item"><a href='igcse-trigonometry.html'>Trigonometry</a></li>
+									<li class="menu-item"><a href='igcse-exact-trig-values.html'>Exact Trig Values</a></li>
+									<li class="menu-item"><a href='igcse-vectors.html'>Vectors</a></li>
+								</ul>
+							</li>
+							<li class="menu-item menu-item-has-children"><a href="#">Statistics</a>
+								<ul class="sub-menu">
+									<li class="menu-item"><a href='igcse-probability.html'>Probability</a></li>
+									<li class="menu-item"><a href='igcse-sets-venn-diagrams.html'>Sets &amp; Venn Diagrams</a></li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+					<li class="menu-item menu-item-has-children"><a href="#">Helpful Information</a>
+						<ul class="sub-menu">
+							<li class="menu-item"><a href='igcse-exam-boards.html'>IGCSE Cambridge vs Edexcel</a></li>
+							<li class="menu-item"><a href='igcse-vs-gcse-tutor.html'>Why You Need an IGCSE Tutor</a></li>
+						<li class="menu-item"><a href='can-ai-replace-igcse-tutor.html'>Can AI Replace an IGCSE Tutor?</a></li>
+							<li class="menu-item"><a href='questions-to-ask-igcse-tutor.html'>Questions to Ask a Tutor</a></li>
+							<li class="menu-item"><a href='what-is-a-good-igcse-grade.html'>What Is a Good IGCSE Grade?</a></li>
+							<li class="menu-item"><a href='online-vs-in-person-tuition.html'>Online vs In-Person Tuition</a></li>
+							<li class="menu-item"><a href='igcse-homeschool.html'>IGCSE for Homeschool</a></li>
+							<li class="menu-item"><a href='igcse-maths-exam-dates.html'>Exam Dates 2026</a></li>
+							<li class="menu-item"><a href='what-comes-after-igcse.html'>What Comes After IGCSE?</a></li>
+						</ul>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+</header>
+
+<!-- Mobile Navigation (floating hamburger + fullscreen menu) -->
+<div class="mobile-nav-container">
+	<button class="mobile-hamburger" aria-label="Toggle menu" aria-expanded="false">
+		<span></span>
+		<span></span>
+		<span></span>
+	</button>
+
+	<nav class="mobile-navigation" aria-label="Mobile menu">
+		<ul class="mobile-menu">
+			<li class="mobile-menu-item"><a href="index.html">Home</a></li>
+			<li class="mobile-menu-item mobile-has-children"><a href="#">About Me</a>
+				<ul class="mobile-sub-menu">
+					<li><a href='about-me-and-fees.html'>About Me and Fees</a></li>
+					<li><a href='my-approach.html'>How My Tuition Works</a></li>
+				</ul>
+			</li>
+			<li class="mobile-menu-item"><a href='/#contact'>Contact</a></li>
+						<li class="mobile-menu-item mobile-has-children"><a href="#">IGCSE Topics</a>
+				<ul class="mobile-sub-menu">
+					<li class="mobile-has-children"><a href="#">Number</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-percentages.html'>Percentages</a></li>
+							<li><a href='igcse-upper-lower-bounds.html'>Upper &amp; Lower Bounds</a></li>
+							<li><a href='igcse-surds.html'>Surds</a></li>
+							<li><a href='igcse-indices.html'>Indices</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Algebra</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-expanding-and-factorising.html'>Expanding &amp; Factorising</a></li>
+							<li><a href='igcse-quadratic-equations.html'>Quadratic Equations</a></li>
+							<li><a href='igcse-simultaneous-equations.html'>Simultaneous Equations</a></li>
+							<li><a href='igcse-straight-line-graphs.html'>Straight Line Graphs</a></li>
+							<li><a href='igcse-inequalities.html'>Inequalities</a></li>
+							<li><a href='igcse-functions.html'>Functions</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Geometry</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-circle-theorems.html'>Circle Theorems</a></li>
+							<li><a href='igcse-trigonometry.html'>Trigonometry</a></li>
+							<li><a href='igcse-exact-trig-values.html'>Exact Trig Values</a></li>
+							<li><a href='igcse-vectors.html'>Vectors</a></li>
+						</ul>
+					</li>
+					<li class="mobile-has-children"><a href="#">Statistics</a>
+						<ul class="mobile-sub-menu">
+							<li><a href='igcse-probability.html'>Probability</a></li>
+							<li><a href='igcse-sets-venn-diagrams.html'>Sets &amp; Venn Diagrams</a></li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li class="mobile-menu-item mobile-has-children"><a href="#">Helpful Information</a>
+				<ul class="mobile-sub-menu">
+					<li><a href='igcse-exam-boards.html'>IGCSE Cambridge vs Edexcel</a></li>
+					<li><a href='igcse-vs-gcse-tutor.html'>Why You Need an IGCSE Tutor</a></li>
+				<li><a href='can-ai-replace-igcse-tutor.html'>Can AI Replace an IGCSE Tutor?</a></li>
+					<li><a href='questions-to-ask-igcse-tutor.html'>Questions to Ask a Tutor</a></li>
+					<li><a href='what-is-a-good-igcse-grade.html'>What Is a Good IGCSE Grade?</a></li>
+					<li><a href='online-vs-in-person-tuition.html'>Online vs In-Person Tuition</a></li>
+					<li><a href='igcse-homeschool.html'>IGCSE for Homeschool</a></li>
+					<li><a href='igcse-maths-exam-dates.html'>Exam Dates 2026</a></li>
+				<li><a href='what-comes-after-igcse.html'>What Comes After IGCSE?</a></li>
+				</ul>
+			</li>
+		</ul>
+	</nav>
+</div>
+
+<!-- PAGE CONTENT: IGCSE UPPER & LOWER BOUNDS -->
+<section class="page-content">
+  <div class="page-container">
+    <div class="article-section">
+
+      <h1>Upper &amp; Lower Bounds in IGCSE Maths</h1>
+      <p class="article-intro">Finding bounds for rounded values, and using those bounds in calculations involving area, speed, density and more.</p>
+      <span class="syllabus-tag">0580 Extended &middot; E1.9</span>
+
+      <nav class="toc">
+        <div class="toc__title">On this page</div>
+        <ol>
+          <li><a href="#concept">What are bounds?</a></li>
+          <li><a href="#finding">Finding upper &amp; lower bounds</a></li>
+          <li><a href="#calculations">Bounds in calculations</a></li>
+          <li><a href="#speed">Bounds with speed &amp; density</a></li>
+          <li><a href="#exam">Exam-style question</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+        </ol>
+      </nav>
+
+
+      <!-- 01 What are bounds? -->
+      <div class="section-header" id="concept">
+        <span class="section-header__num">01</span>
+        <h2 class="section-header__title">What are bounds?</h2>
+      </div>
+
+      <div class="card card--concept">
+        <div class="card__label">Concept</div>
+        <p>When a measurement is rounded, the true value could be slightly higher or lower than the stated value. The <strong>upper bound</strong> is the largest value that would round down to the stated value. The <strong>lower bound</strong> is the smallest value that would round up to it.</p>
+        <p>Together, these define the range of possible true values — the <strong>limits of accuracy</strong>.</p>
+      </div>
+
+      <div class="card card--concept">
+        <div class="card__label">The half-unit rule</div>
+        <p>For any rounded value, the bounds sit half a unit of accuracy either side:</p>
+        \[
+        \begin{aligned}
+          \text{LB} &= \text{value} - \tfrac{1}{2}\text{unit} \\[6pt]
+          \text{UB} &= \text{value} + \tfrac{1}{2}\text{unit}
+        \end{aligned}
+        \]
+        <p>The "unit" depends on what the value was rounded to. Rounded to the nearest 10? The unit is 10, so you go 5 either side. Rounded to 1 decimal place? The unit is 0.1, so you go 0.05 either side.</p>
+      </div>
+
+      <!-- Number line diagram -->
+      <div class="diagram-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 90" width="660" height="129" style="font-family: 'Poppins', sans-serif;">
+          <!-- Main line -->
+          <line x1="40" y1="45" x2="420" y2="45" stroke="#1C244B" stroke-width="1.5"/>
+          <!-- Lower bound tick -->
+          <line x1="90" y1="35" x2="90" y2="55" stroke="#2563eb" stroke-width="2"/>
+          <text x="90" y="75" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="600">5.65</text>
+          <text x="90" y="28" font-size="10" fill="#2563eb" text-anchor="middle">LB</text>
+          <!-- Stated value tick -->
+          <line x1="230" y1="32" x2="230" y2="58" stroke="#1C244B" stroke-width="2"/>
+          <text x="230" y="75" font-size="13" fill="#1C244B" text-anchor="middle" font-weight="600">5.7</text>
+          <!-- Upper bound tick -->
+          <line x1="370" y1="35" x2="370" y2="55" stroke="#059669" stroke-width="2"/>
+          <text x="370" y="75" font-size="12" fill="#059669" text-anchor="middle" font-weight="600">5.75</text>
+          <text x="370" y="28" font-size="10" fill="#059669" text-anchor="middle">UB</text>
+          <!-- Shaded range -->
+          <rect x="90" y="41" width="280" height="8" rx="2" fill="rgba(37,99,235,0.12)"/>
+          <!-- Arrows showing ±0.05 -->
+          <text x="160" y="22" font-size="11" fill="#324A6D" text-anchor="middle">−0.05</text>
+          <text x="300" y="22" font-size="11" fill="#324A6D" text-anchor="middle">+0.05</text>
+        </svg>
+      </div>
+
+
+      <!-- 02 Finding upper & lower bounds -->
+      <div class="section-header" id="finding">
+        <span class="section-header__num">02</span>
+        <h2 class="section-header__title">Finding upper &amp; lower bounds</h2>
+      </div>
+
+      <div class="card card--example">
+        <div class="card__label">Example 1 — Bounds for different accuracies</div>
+        <div class="step">Question</div>
+        <p>(a) A length is 47 m, correct to the nearest metre.</p>
+        <p>(b) A mass is 3.6 kg, correct to 1 decimal place.</p>
+        <p>(c) A time is 250 seconds, correct to the nearest 10 seconds.</p>
+        <p>Find the upper and lower bounds in each case.</p>
+        <div class="step">Answer</div>
+        <p><strong>Part (a)</strong></p>
+        <p>Nearest metre, so the unit is 1. Half-unit = 0.5.</p>
+        \[
+        \begin{aligned}
+          \text{LB} &= 46.5 \text{ m} \\[6pt]
+          \text{UB} &= 47.5 \text{ m}
+        \end{aligned}
+        \]
+        <p><strong>Part (b)</strong></p>
+        <p>1 d.p., so the unit is 0.1. Half-unit = 0.05.</p>
+        \[
+        \begin{aligned}
+          \text{LB} &= 3.55 \text{ kg} \\[6pt]
+          \text{UB} &= 3.65 \text{ kg}
+        \end{aligned}
+        \]
+        <p><strong>Part (c)</strong></p>
+        <p>Nearest 10, so the unit is 10. Half-unit = 5.</p>
+        \[
+        \begin{aligned}
+          \text{LB} &= 245 \text{ s} \\[6pt]
+          \text{UB} &= 255 \text{ s}
+        \end{aligned}
+        \]
+      </div>
+
+      <div class="card card--tip">
+        <div class="card__label">Writing bounds as inequalities</div>
+        <p>Bounds questions sometimes ask you to express the range using inequality notation. For Example 1(a):</p>
+        \[
+          46.5 \leqslant \text{length} < 47.5
+        \]
+        <p>Note: the lower bound uses \(\leqslant\) (could equal), but the upper bound uses \(<\) (strictly less than), because a value of exactly 47.5 would round up to 48.</p>
+      </div>
+
+
+      <!-- 03 Bounds in calculations -->
+      <div class="section-header" id="calculations">
+        <span class="section-header__num">03</span>
+        <h2 class="section-header__title">Bounds in calculations <span class="igcse-specific-tag">Extended only</span></h2>
+      </div>
+
+      <div class="card-pair">
+        <div class="card card--concept">
+          <div class="card__label">The key rules</div>
+          <p>When rounded values are used in a calculation, you need to choose the right combination of upper and lower bounds to find the extreme result. The logic depends on the operation:</p>
+          <p>To get the <strong>largest possible answer</strong>:</p>
+          <p>Addition: UB + UB.</p>
+          <p>Subtraction: UB − LB.</p>
+          <p>Multiplication: UB × UB.</p>
+          <p>Division: UB ÷ LB.</p>
+          <p>To get the <strong>smallest possible answer</strong>:</p>
+          <p>Addition: LB + LB.</p>
+          <p>Subtraction: LB − UB.</p>
+          <p>Multiplication: LB × LB.</p>
+          <p>Division: LB ÷ UB.</p>
+        </div>
+
+        <div class="card card--tip">
+          <div class="card__label">How to remember</div>
+          <p>Multiplication: biggest inputs give biggest output.</p>
+          <p>Addition: biggest inputs give biggest output.</p>
+          <p>Division: you get the biggest answer by dividing a big number by a small number.</p>
+          <p>Subtraction: the biggest difference comes from subtracting a small number from a big number.</p>
+        </div>
+      </div>
+
+      <div class="card-pair">
+        <div class="card card--example">
+          <div class="card__label">Example 2 — Upper bound of a perimeter</div>
+          <div class="step">Question</div>
+          <p>A rectangle has length 12.4 cm and width 7.8 cm, both measured correct to 1 decimal place.</p>
+          <p>Find the upper bound of the perimeter.</p>
+          <div class="step">Answer</div>
+          <p>UB of length = 12.45 cm, UB of width = 7.85 cm.</p>
+          <p>Perimeter = 2(length + width). To maximise, use UB + UB:</p>
+          \[
+          \begin{aligned}
+            \text{UB of P} &= 2(12.45 + 7.85) \\[6pt]
+            &= 2 \times 20.3 \\[6pt]
+            &= 40.6 \text{ cm}
+          \end{aligned}
+          \]
+        </div>
+
+        <div class="card card--example">
+          <div class="card__label">Example 3 — Lower bound of an area</div>
+          <div class="step">Question</div>
+          <p>Using the same rectangle from Example 2, find the lower bound of the area.</p>
+          <div class="step">Answer</div>
+          <p>Lower bounds: length = 12.35 cm, width = 7.75 cm.</p>
+          <p>Area = length × width, and to minimise a product we use LB × LB:</p>
+          \[
+          \begin{aligned}
+            \text{LB of area} &= 12.35 \times 7.75 \\[6pt]
+            &= 95.7125 \text{ cm}^2
+          \end{aligned}
+          \]
+        </div>
+      </div>
+
+
+      <!-- 04 Bounds with speed & density -->
+      <div class="section-header" id="speed">
+        <span class="section-header__num">04</span>
+        <h2 class="section-header__title">Bounds with speed &amp; density <span class="igcse-specific-tag">Extended only</span></h2>
+      </div>
+
+      <div class="card card--concept">
+        <div class="card__label">Why division questions are harder</div>
+        <p>Speed, density, and pressure all involve division, so you need to think carefully about which bound goes on top and which goes on the bottom. The rule is always the same: to maximise a fraction, make the numerator as large as possible and the denominator as small as possible.</p>
+      </div>
+
+      <div class="card-pair">
+        <div class="card card--example">
+          <div class="card__label">Example 4 — Lower bound of speed</div>
+          <div class="step">Question</div>
+          <p>A car travels a distance of 180 km, correct to the nearest 10 km, in a time of 2.5 hours, correct to 1 decimal place.</p>
+          <p>Find the lower bound of the speed.</p>
+          <div class="step">Answer</div>
+          <p>Speed = distance ÷ time. To minimise speed, use the smallest distance and the largest time:</p>
+          \[
+          \begin{aligned}
+            \text{LB of distance} &= 175 \text{ km} \\[6pt]
+            \text{UB of time} &= 2.55 \text{ hours}
+          \end{aligned}
+          \]
+          \[
+          \begin{aligned}
+            \text{LB of speed} &= \frac{175}{2.55} \\[6pt]
+            &= 68.627... \\[6pt]
+            &= 68.6 \text{ km/h (3 s.f.)}
+          \end{aligned}
+          \]
+        </div>
+
+        <div class="card card--example">
+          <div class="card__label">Example 5 — Upper bound of density</div>
+          <div class="step">Question</div>
+          <p>A block has mass 450 g, correct to the nearest 10 g, and volume 120 cm\(^3\), correct to the nearest 10 cm\(^3\).</p>
+          <p>Find the upper bound of the density.</p>
+          <div class="step">Answer</div>
+          <p>Density = mass ÷ volume. To maximise, use UB of mass ÷ LB of volume:</p>
+          \[
+          \begin{aligned}
+            \text{UB of mass} &= 455 \text{ g} \\[6pt]
+            \text{LB of volume} &= 115 \text{ cm}^3
+          \end{aligned}
+          \]
+          \[
+          \begin{aligned}
+            \text{UB of density} &= \frac{455}{115} \\[6pt]
+            &= 3.956... \\[6pt]
+            &= 3.96 \text{ g/cm}^3
+          \end{aligned}
+          \]
+        </div>
+      </div>
+
+
+      <!-- 05 Exam-style question -->
+      <div class="section-header" id="exam">
+        <span class="section-header__num">05</span>
+        <h2 class="section-header__title">Exam-style question</h2>
+      </div>
+
+      <div class="card card--example">
+        <div class="card__label">Exam-style question &middot; 8 marks</div>
+
+        <div class="step">Question</div>
+
+        <!-- SVG rectangle diagram -->
+        <div class="diagram-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="380" height="190" style="font-family: 'Poppins', sans-serif;">
+            <!-- Rectangle -->
+            <rect x="60" y="40" width="260" height="120" rx="0" fill="none" stroke="#1C244B" stroke-width="1.8"/>
+            <!-- Length label (top) -->
+            <line x1="60" y1="30" x2="320" y2="30" stroke="#324A6D" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="190" y="23" font-size="14" fill="#1C244B" text-anchor="middle" font-weight="500">18.5 cm</text>
+            <!-- Width label (right) -->
+            <line x1="330" y1="40" x2="330" y2="160" stroke="#324A6D" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="362" y="105" font-size="14" fill="#1C244B" text-anchor="middle" font-weight="500">6.4 cm</text>
+            <!-- "NOT to scale" -->
+            <text x="190" y="110" font-size="11" fill="#9ca3af" text-anchor="middle" font-style="italic">Diagram NOT to scale</text>
+          </svg>
+        </div>
+
+        <p>The diagram shows a rectangle with length 18.5 cm and width 6.4 cm. Both measurements are correct to 1 decimal place.</p>
+        <p>(a) Write down the upper bound of the length. [1]</p>
+        <p>(b) Write down the lower bound of the width. [1]</p>
+        <p>(c) Calculate the upper bound of the area of the rectangle. [2]</p>
+        <p>(d) Calculate the lower bound of the perimeter of the rectangle. [2]</p>
+        <p>(e) The rectangle is cut from a sheet of material. The offcut (waste material) has a mass of 12.0 g, correct to 3 significant figures.</p>
+        <p>Calculate the upper bound of the density of the offcut if its volume is 4.8 cm\(^3\), correct to 1 decimal place. [2]</p>
+
+        <details class="solution-toggle">
+          <summary>Show solution (a)</summary>
+          <div class="solution-content">
+            <p>1 d.p. means the unit is 0.1, half-unit is 0.05:</p>
+            \[
+            \begin{aligned}
+              \text{UB of length} &= 18.5 + 0.05 \\[6pt]
+              &= 18.55 \text{ cm}
+            \end{aligned}
+            \]
+          </div>
+        </details>
+
+        <details class="solution-toggle">
+          <summary>Show solution (b)</summary>
+          <div class="solution-content">
+            \[
+            \begin{aligned}
+              \text{LB of width} &= 6.4 - 0.05 \\[6pt]
+              &= 6.35 \text{ cm}
+            \end{aligned}
+            \]
+          </div>
+        </details>
+
+        <details class="solution-toggle">
+          <summary>Show solution (c)</summary>
+          <div class="solution-content">
+            <p>Area = length × width. To maximise, use UB × UB:</p>
+            \[
+            \begin{aligned}
+              \text{UB of area} &= 18.55 \times 6.45 \\[6pt]
+              &= 119.6475 \text{ cm}^2
+            \end{aligned}
+            \]
+          </div>
+        </details>
+
+        <details class="solution-toggle">
+          <summary>Show solution (d)</summary>
+          <div class="solution-content">
+            <p>Perimeter = 2(length + width). To minimise, use LB + LB:</p>
+            \[
+            \begin{aligned}
+              \text{LB of perimeter} &= 2(18.45 + 6.35) \\[6pt]
+              &= 2 \times 24.8 \\[6pt]
+              &= 49.6 \text{ cm}
+            \end{aligned}
+            \]
+          </div>
+        </details>
+
+        <details class="solution-toggle">
+          <summary>Show solution (e)</summary>
+          <div class="solution-content">
+            <p>Density = mass ÷ volume. To maximise, use UB ÷ LB.</p>
+            <p>Mass 12.0 g (3 s.f.): UB = 12.05 g.</p>
+            <p>Volume 4.8 cm\(^3\) (1 d.p.): LB = 4.75 cm\(^3\).</p>
+            \[
+            \begin{aligned}
+              \text{UB of density} &= \frac{12.05}{4.75} \\[6pt]
+              &= 2.536... \\[6pt]
+              &= 2.54 \text{ g/cm}^3
+            \end{aligned}
+            \]
+          </div>
+        </details>
+      </div>
+
+      <div class="card card--tip">
+        <div class="card__label">Why this question matters</div>
+        <p>This is a typical 8-mark bounds question. Parts (a) and (b) are straightforward — don't rush them, because every later part depends on getting the bounds right. Part (e) combines bounds with a division formula (density), which is the type of question that separates A* from A.</p>
+      </div>
+
+
+      <!-- 06 Common mistakes -->
+      <div class="section-header" id="mistakes">
+        <span class="section-header__num">06</span>
+        <h2 class="section-header__title">Common mistakes</h2>
+      </div>
+
+      <div class="card-pair">
+        <div class="card card--mistake">
+          <div class="card__label">Wrong bound in division</div>
+          <p>To find the upper bound of a fraction, you need UB ÷ LB (big top, small bottom). Using UB ÷ UB is the most common error on speed and density questions.</p>
+        </div>
+        <div class="card card--mistake">
+          <div class="card__label">Misidentifying the unit</div>
+          <p>"Correct to 3 significant figures" and "correct to 1 decimal place" give different units even when the numbers look similar. 12.0 to 3 s.f. has a unit of 0.1, but 12 to the nearest whole number has a unit of 1. Read the accuracy statement carefully.</p>
+        </div>
+      </div>
+
+      <div class="card-pair">
+        <div class="card card--mistake">
+          <div class="card__label">Upper bound inequality</div>
+          <p>The upper bound uses a strict inequality: \(x < \text{UB}\), not \(x \leqslant \text{UB}\). A value exactly equal to the upper bound would round up, not down. The lower bound uses \(\leqslant\).</p>
+        </div>
+        <div class="card card--mistake">
+          <div class="card__label">Rounding the final answer too early</div>
+          <p>When bounds are used in a multi-step calculation, keep full precision in the intermediate values. Only round the final answer to an appropriate degree of accuracy (usually 3 s.f. unless the question specifies otherwise).</p>
+        </div>
+      </div>
+
+
+      <!-- CTA Section -->
+      <div class="cta-section">
+        <h2>Need help with bounds?</h2>
+        <p>I teach IGCSE Maths one-to-one online. Book a free chat and we can discuss strategies to improve your understanding.</p>
+        <a class='cta-btn' href='/#contact'>Book a Free Chat</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- USEFUL INFO FOOTER -->
+<section class="useful-info-footer">
+  <div class="useful-info-container">
+    <h2>Useful Info</h2>
+    <hr class="useful-info-divider">
+    <div class="useful-info-list">
+      <!-- YouTube -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href="https://www.youtube.com/@MageeMathsTutor" target="_blank">YouTube</a></h3>
+          <p>Watch maths tutorials and topic explanations</p>
+        </div>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" x2="8" y1="13" y2="13"/>
+            <line x1="16" x2="8" y1="17" y2="17"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href='/#contact'>Enquiry Form</a></h3>
+          <p>For the quickest response, please fill in an enquiry form.</p>
+        </div>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="useful-info-item">
+        <div class="info-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="info-content">
+          <h3><a href="https://wa.me/84365031093" target="_blank" rel="noopener noreferrer">+84 365 031 093</a></h3>
+          <p>Message me on WhatsApp for a quick response.</p>
+        </div>
+      </div>
+
+      <!-- IGCSE Topics -->
+      <div class="useful-info-item">
+        <div class="info-icon info-icon--math">
+          <span>&#x03A3;</span>
+        </div>
+        <div class="info-content">
+          <h3><a href='igcse-vectors.html'>IGCSE Topics</a></h3>
+          <p>Free revision guides for IGCSE Maths topics.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<script>
+// Mobile Menu Toggle
+(function() {
+  const hamburger = document.querySelector('.mobile-hamburger');
+  const mobileNav = document.querySelector('.mobile-navigation');
+  const mobileMenuItems = document.querySelectorAll('.mobile-has-children > a');
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function() {
+      this.classList.toggle('active');
+      mobileNav.classList.toggle('mobile-menu-open');
+      document.body.style.overflow = mobileNav.classList.contains('mobile-menu-open') ? 'hidden' : '';
+    });
+  }
+
+  mobileMenuItems.forEach(function(item) {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+      const parent = this.parentElement;
+      parent.classList.toggle('submenu-open');
+    });
+  });
+
+  // Close menu when clicking on a link
+  const mobileLinks = document.querySelectorAll('.mobile-sub-menu a');
+  mobileLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (hamburger && mobileNav) {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('mobile-menu-open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
